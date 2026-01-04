@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Matches | Tinder for Trash</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #list { width: 100%; max-width: 500px; margin-top: 20px; }
+        .bid-card { 
+            background: white; 
+            padding: 15px; 
+            margin-bottom: 10px; 
+            border-radius: 12px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .bid-card input { width: 100px; margin: 0 10px; padding: 5px; }
+    </style>
+</head>
+<body class="container">
+    <h2>🤝 Your Swiped Matches</h2>
+    <p>Update your bids here until the tender closes.</p>
+
+    <div id="list">
+        </div>
+
+    <div style="margin-top: 30px;">
+        <button class="btn-primary" onclick="window.location.href='listings.html'">Back to Swiping</button>
+    </div>
+
+    <script type="module" src="my-bids.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Tinder for Trash</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <main class="container">
+        <div class="card-box">
+            <div style="margin-bottom: 2rem;">
+                <span style="font-size: 3rem;">♻️</span>
+                <h2 style="font-size: 1.75rem; margin-top: 1rem; font-weight: 800;">Join the Circular Economy</h2>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">Sign in to start trading e-waste</p>
+            </div>
+
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Email Address">
+                <input type="password" id="password" placeholder="Password">
+                
+                <div style="text-align: left; margin-top: 1rem;">
+                    <label style="font-size: 0.75rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em;">I am a:</label>
+                    <select id="role">
+                        <option value="user">Seller (I want to Sell)</option>
+                        <option value="authorized_recycler">Recycler (I want to Buy)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button class="btn-primary" id="loginBtn" style="margin-top: 1.5rem; width: 100%;">Login</button>
+            
+            <div class="divider">
+                <span>OR</span>
+            </div>
+            
+            <button id="signupBtn" class="btn-secondary" style="width: 100%;">Create Account</button>
+            
+            <p id="msg" class="status-msg"></p>
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>

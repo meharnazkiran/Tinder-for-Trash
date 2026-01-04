@@ -1,0 +1,121 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #10b981;
+    --bg: #0f172a;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+    --text: #f8fafc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers everything horizontally */
+}
+
+/* Background Effect */
+.bg-glow {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+    z-index: -1;
+}
+
+/* Main Container - The Center Lock */
+.app-container {
+    width: 100%;
+    max-width: 1200px; /* Limits width on laptops */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* Hero & Typography */
+.hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to bottom right, #fff, var(--primary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Cards - Prevents full-screen images */
+.card-box {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 450px; /* Forces content to stay readable */
+    margin: 1rem 0;
+}
+
+/* IMAGE FIX: This prevents images from taking up the whole screen */
+img, .upload-area img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--primary);
+    color: #064e3b;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-block;
+}
+
+.btn-primary:hover { transform: translateY(-3px); }
+
+/* Grid for Listings - Still Centered */
+.listings-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 3rem;
+}
+
+.listing-card {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 20px;
+    width: 400px; /* Fixed card size */
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+}
+
+.listing-card img { width: 80px; height: 80px; margin-bottom: 0; }
+
+input, select {
+    width: 100%; padding: 1rem; background: rgba(15, 23, 42, 0.8);
+    border: 1px solid var(--border); border-radius: 12px; color: white; margin-top: 0.5rem;
+}
+
+.hidden { display: none !important; }

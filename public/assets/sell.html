@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+    <main class="app-container">
+        <div class="card-box">
+            <h2 class="hero-title" style="font-size: 2rem;">List Item</h2>
+            <div id="step1">
+                <input type="file" id="fileInput" accept="image/*" style="margin-bottom: 1rem;">
+                <img id="imagePreview" src="" style="display:none;">
+                <button class="btn-primary" id="nextBtn" style="width: 100%;">Next: Details</button>
+            </div>
+            <div id="step2" class="hidden">
+                <input type="text" id="title" placeholder="Item Name">
+                <input type="number" id="price" placeholder="Price (₹)">
+                <button class="btn-primary" id="sellBtn" style="width: 100%; margin-top: 1rem;">Post Now</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 5rem; width: 100%;">
+            <h3 style="font-size: 1.5rem; font-weight: 800;">Your Active Listings</h3>
+            <div id="myListings" class="listings-grid">
+                <p>Loading...</p>
+            </div>
+        </div>
+    </main>
+    <script type="module" src="sell.js"></script>
+</body>
+</html>
