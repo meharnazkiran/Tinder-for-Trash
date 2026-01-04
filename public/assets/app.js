@@ -13,7 +13,7 @@ document.getElementById("signupBtn").onclick = async () => {
         // Save the role to Firestore immediately after creating the account
         await setDoc(doc(db, "users", res.user.uid), { 
             email: emailBox.value,
-            role: roleBox.value // This captures "user" or "authorized_recycler"
+            role: roleBox.value // This captures user or authorized_recycler
         });
         
         alert("Account Created! You can now Login.");
