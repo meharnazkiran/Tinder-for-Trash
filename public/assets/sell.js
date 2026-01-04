@@ -10,9 +10,7 @@ import {
   limit
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-/* ================================
-   DOM ELEMENTS
-================================ */
+/* DOM elements */
 const nextBtn = document.getElementById("nextBtn");
 const sellBtn = document.getElementById("sellBtn");
 const fileInput = document.getElementById("fileInput");
@@ -23,9 +21,7 @@ const step2 = document.getElementById("step2");
 
 const myListingsDiv = document.getElementById("myListings");
 
-/* ================================
-   IMAGE HANDLING
-================================ */
+/* Image handling */
 let finalImageUrl = "";
 
 fileInput.addEventListener("change", () => {
@@ -41,9 +37,6 @@ fileInput.addEventListener("change", () => {
   reader.readAsDataURL(file);
 });
 
-/* ================================
-   STEP 1 → STEP 2 (THIS WAS MISSING)
-================================ */
 nextBtn.onclick = () => {
   if (!finalImageUrl) {
     alert("Please upload an image first");
@@ -53,9 +46,7 @@ nextBtn.onclick = () => {
   step2.classList.remove("hidden");
 };
 
-/* ================================
-   SAVE ITEM WITH TIME ALLOCATION
-================================ */
+/* Save item with time allocation */
 sellBtn.onclick = async () => {
   const title = document.getElementById("title").value;
   const price = document.getElementById("price").value;
@@ -87,9 +78,7 @@ sellBtn.onclick = async () => {
   }
 };
 
-/* ================================
-   LOAD MY ACTIVE LISTINGS
-================================ */
+/* Load active listing */
 auth.onAuthStateChanged((user) => {
   if (!user) return;
 
@@ -125,7 +114,7 @@ auth.onAuthStateChanged((user) => {
       `;
       myListingsDiv.appendChild(card);
 
-      // 🔹 Highest bid listener
+      //  Highest bid listener
       const bidQuery = query(
         collection(db, "bids"),
         where("itemId", "==", itemId),
