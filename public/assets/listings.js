@@ -16,9 +16,8 @@ const rejectBtn = document.getElementById("rejectBtn");
 let items = [];
 let currentIndex = 0;
 
-/* ================================
-   1. AUTH CHECK
-================================ */
+/*Auth check*/
+
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = "login.html";
@@ -27,14 +26,12 @@ onAuthStateChanged(auth, async (user) => {
   await loadAvailableItems();
 });
 
-/* ================================
-   2. LOAD ITEMS FROM FIRESTORE
-================================ */
+
+/* Load items from firestore*/
+
 async function loadAvailableItems() {
   try {
     const now = Date.now();
-
-    // IMPORTANT: make sure seller uses SAME collection name
     const q = query(
       collection(db, "items"),
       where("status", "==", "available")
@@ -49,13 +46,12 @@ async function loadAvailableItems() {
     snap.forEach((docSnap) => {
       const data = docSnap.data();
 
-      // 🔥 FIX: Firestore Timestamp handling
       if (data.endTime && data.endTime.toMillis) {
         if (data.endTime.toMillis() > now) {
           items.push({ id: docSnap.id, ...data });
         }
       } else {
-        // If endTime missing, still allow swipe (hack safety)
+        // If endTime missing, still allow swipe 
         items.push({ id: docSnap.id, ...data });
       }
     });
@@ -70,9 +66,7 @@ async function loadAvailableItems() {
   }
 }
 
-/* ================================
-   3. RENDER CURRENT CARD
-================================ */
+/*  Render current card */
 function renderCard() {
   if (currentIndex >= items.length) {
     container.innerHTML = `
@@ -98,9 +92,7 @@ function renderCard() {
   `;
 }
 
-/* ================================
-   4. SWIPE HANDLER
-================================ */
+/* Swipe handler */
 async function swipe(direction) {
   if (currentIndex >= items.length) return;
 
@@ -138,13 +130,9 @@ async function swipe(direction) {
   }, 400);
 }
 
-/* ================================
-   5. BUTTON EVENTS
-================================ */
+/* Button events*/
 acceptBtn.addEventListener("click", () => swipe("right"));
 rejectBtn.addEventListener("click", () => swipe("left"));
 
-/* ================================
-   6. EXPOSE FOR HTML SAFETY
-================================ */
+/* Expose for html safety */
 window.swipe = swipe;
